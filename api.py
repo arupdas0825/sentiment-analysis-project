@@ -2,9 +2,8 @@ from fastapi import FastAPI, HTTPException, UploadFile, File
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 from typing import List, Optional
-import pandas as pd
-import io
 from analyzer import analyze_sentiment, analyze_multiple
+from utils import load_csv_bytes
 
 app = FastAPI(
     title="Sentiment Analysis API",
@@ -19,7 +18,7 @@ Built with FastAPI + VADER + BERT
 - **POST /analyze-bulk** → Multiple texts
 - **POST /analyze-csv** → CSV upload
 
-**Developer:** Arup Das — Brainware University
+**Developer:** Arup Das - Brainware University
     """,
     version="1.0.0"
 )
@@ -63,7 +62,7 @@ def health():
         "status": "✅ Running",
         "version": "1.0.0",
         "engines": ["VADER", "TextBlob", "BERT"],
-        "developer": "Arup Das — Brainware University"
+        "developer": "Arup Das - Brainware University"
     }
 
 # ── Engines Info
@@ -113,16 +112,14 @@ def analyze_bulk(req: BulkRequest):
 # ── CSV Upload
 @app.post("/analyze-csv", tags=["Analysis"])
 async def analyze_csv(file: UploadFile = File(...), engine: str = "VADER"):
-    if not file.filename.endswith(".csv"):
+    if not file.filename or not file.filename.lower().endswith(".csv"):
         raise HTTPException(status_code=400, detail="Only CSV files allowed")
 
     content = await file.read()
-    df = pd.read_csv(io.StringIO(content.decode("utf-8")))
+    texts, error = load_csv_bytes(content, limit=200)
+    if error:
+        raise HTTPException(status_code=400, detail=error)
 
-    if "text" not in df.columns:
-        raise HTTPException(status_code=400, detail="CSV must have 'text' column")
-
-    texts = df["text"].dropna().tolist()[:200]
     results = analyze_multiple(texts, engine)
     positive = sum(1 for r in results if r["label"] == "Positive")
     negative = sum(1 for r in results if r["label"] == "Negative")

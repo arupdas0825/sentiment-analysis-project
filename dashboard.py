@@ -3,6 +3,7 @@ import matplotlib.pyplot as plt
 import matplotlib
 from wordcloud import WordCloud
 from analyzer import analyze_multiple
+from utils import get_texts_from_dataframe
 from collections import Counter
 import re
 
@@ -15,10 +16,10 @@ matplotlib.use("Agg")
 def load_and_analyze(filepath, engine="VADER", limit=100):
     df = pd.read_csv(filepath)
 
-    if "text" not in df.columns:
-        return None, "CSV-তে 'text' column নেই!"
+    texts, error = get_texts_from_dataframe(df, limit=limit)
+    if error:
+        return None, error
 
-    texts = df["text"].dropna().tolist()[:limit]
     results = analyze_multiple(texts, engine)
 
     result_df = pd.DataFrame(results)

@@ -63,7 +63,7 @@ def safe_translate_multiple(texts):
 
 
 # ══════════════════════════════════════════════════════
-# MODE 1 — Single Text
+# MODE 1 - Single Text
 # ══════════════════════════════════════════════════════
 if mode == "Single Text":
     st.markdown('<div class="sec-title">📝 Single Text Analysis <span>🔗</span></div>', unsafe_allow_html=True)
@@ -113,7 +113,7 @@ if mode == "Single Text":
             st.warning("Please enter some text first.")
 
 # ══════════════════════════════════════════════════════
-# MODE 2 — Multiple Texts
+# MODE 2 - Multiple Texts
 # ══════════════════════════════════════════════════════
 elif mode == "Multiple Texts":
     st.markdown('<div class="sec-title">📋 Multiple Text Analysis</div>', unsafe_allow_html=True)
@@ -164,11 +164,11 @@ elif mode == "Multiple Texts":
             st.warning("Please enter at least one text.")
 
 # ══════════════════════════════════════════════════════
-# MODE 3 — Upload CSV
+# MODE 3 - Upload CSV
 # ══════════════════════════════════════════════════════
 elif mode == "Upload CSV":
     st.markdown('<div class="sec-title">📁 CSV Upload</div>', unsafe_allow_html=True)
-    st.info("CSV must have a column named **text**")
+    st.info("CSV must include a text column such as **text**, **review**, **tweet_text**, **tweetText**, **reply_text**, **replyText**, **full_text**, **content**, **comment**, or **message**.")
     uploaded = st.file_uploader("Choose CSV file", type=["csv"])
 
     if uploaded:
@@ -208,7 +208,7 @@ elif mode == "Upload CSV":
                 st.download_button("⬇️ Download Results", data=df.to_csv(index=False).encode("utf-8"), file_name="sentiment_results.csv", mime="text/csv", use_container_width=True)
 
 # ══════════════════════════════════════════════════════
-# MODE 4 — Dashboard
+# MODE 4 - Dashboard
 # ══════════════════════════════════════════════════════
 elif mode == "Dashboard":
     st.markdown('<div class="sec-title">📊 Analytics Dashboard</div>', unsafe_allow_html=True)
