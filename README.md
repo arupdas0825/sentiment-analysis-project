@@ -32,10 +32,10 @@
 ## ✨ Features
 
 ### 🔍 Analysis Modes
-- **Single Text** — Real-time sentiment with polarity meter
-- **Multiple Texts** — Bulk analysis with pie chart visualization  
-- **CSV Upload** — Upload any CSV and download results
-- **📊 Analytics Dashboard** — WordCloud, frequency charts, top sentences
+- **Single Text** - Real-time sentiment with polarity meter
+- **Multiple Texts** - Bulk analysis with pie chart visualization
+- **CSV Upload** - Upload any CSV and download results
+- **📊 Analytics Dashboard** - WordCloud, frequency charts, top sentences
 
 ### 🧠 NLP Engines
 | Engine | Speed | Accuracy | Best For |
@@ -59,6 +59,17 @@
 | POST | `/analyze-csv` | CSV file upload |
 
 📖 Swagger UI: `http://127.0.0.1:8000/docs`
+
+### 📁 CSV Uploads
+CSV uploads can use `text`, `review`, `review_text`, `tweet_text`, `tweetText`,
+`reply_text`, `replyText`, `full_text`, `content`, `comment`, or `message` as
+the source text column. This keeps the
+Streamlit UI, dashboard upload, and FastAPI CSV endpoint compatible with common
+[Xquik](https://github.com/Xquik-dev/x-twitter-scraper) API and social export
+files. Blank rows are skipped before analysis.
+
+Xquik is an independent third-party service. Not affiliated with X Corp.
+"Twitter" and "X" are trademarks of X Corp.
 
 ### ⚙️ DevOps
 - GitHub Actions CI/CD pipeline
@@ -193,7 +204,7 @@ tests/test_analyzer.py
 ## 👨‍💻 Developer
 
 **Arup Das**  
-B.Tech CSE (AIML) — Brainware University  
+B.Tech CSE (AIML) - Brainware University
 🎯 Targeting MSc in Germany
 
 [![GitHub](https://img.shields.io/badge/GitHub-arupdas0825-black?logo=github)](https://github.com/arupdas0825)
