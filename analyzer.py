@@ -1,6 +1,6 @@
 from textblob import TextBlob
 from vaderSentiment.vaderSentiment import SentimentIntensityAnalyzer
-from transformers import pipeline
+
 
 # ─── VADER Analyzer ────────────────────────────────────
 vader = SentimentIntensityAnalyzer()
@@ -11,6 +11,7 @@ bert_analyzer = None
 def load_bert():
     global bert_analyzer
     if bert_analyzer is None:
+        from transformers import pipeline
         bert_analyzer = pipeline(
             "sentiment-analysis",
             model="distilbert-base-uncased-finetuned-sst-2-english"
